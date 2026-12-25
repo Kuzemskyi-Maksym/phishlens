@@ -1,0 +1,5 @@
+{
+  "suspicious": ["xyz", "top", "click", "live", "icu", "buzz", "cyou", "cfd", "sbs", "rest", "bond", "monster", "quest", "lol", "gq", "tk", "ml", "cf", "ga", "zip", "mov", "win", "loan", "work", "support", "vip", "fun", "site", "online", "shop", "store", "website", "space", "link", "pw"],
+  "common": ["com", "net", "org", "info", "biz", "io", "me", "co", "app", "dev", "ai", "eu", "uk", "us", "de", "pl", "fr", "it", "es", "cz", "ro", "ca", "ly", "gl", "gd", "gov", "edu", "bank", "pro", "in", "ru", "su", "cc", "tv", "to", "at", "ch", "nl", "be", "se", "укр", "ua"],
+  "multiPart": ["com.ua", "gov.ua", "in.ua", "net.ua", "org.ua", "edu.ua", "kiev.ua", "kyiv.ua", "lviv.ua", "co.ua", "pp.ua", "co.uk", "org.uk", "gov.uk", "ac.uk", "com.pl", "gov.pl"]
+}
