@@ -9,7 +9,7 @@ import { messages } from "@/lib/i18n";
 import { loadHistory, loadPreferences, saveHistory, savePreferences, type HistoryEntry } from "@/lib/storage";
 
 const MAX_INPUT = 4000;
-const REPO_URL = process.env.NEXT_PUBLIC_REPO_URL;
+const REPO_URL = "https://github.com/Kuzemskyi-Maksym/phishlens";
 
 export default function Home() {
   const [lang, setLang] = useState<"uk" | "en">("en");
@@ -168,7 +168,7 @@ export default function Home() {
         <p>{t.privacy}</p>
         <p>
           Built by Maksym Kuzemskyi for ForgeHacks December 2026
-          {REPO_URL && <> · <a className="underline hover:text-ink" href={REPO_URL}>{t.source}</a></>}
+          {" · "}<a className="underline hover:text-ink" href={REPO_URL}>{t.source}</a>
         </p>
       </footer>
     </div>

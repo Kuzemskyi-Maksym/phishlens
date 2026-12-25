@@ -3,6 +3,7 @@
 **Paste a suspicious message and see not just whether it is a scam, but why.** PhishLens scores the risk, highlights each red flag in the text and says what to do next, in Ukrainian and English.
 
 - **Live demo:** https://phishlens-alpha.vercel.app
+- **Source code:** https://github.com/Kuzemskyi-Maksym/phishlens
 - **Demo video:** _coming soon_
 
 ![PhishLens rating a fake PayPal message 93 out of 100](docs/screenshots/result.png)
