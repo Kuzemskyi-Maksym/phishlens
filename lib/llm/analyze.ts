@@ -18,6 +18,7 @@ Rules:
 - llm_risk: 0 to 100. Genuine one-time codes that say not to share them, receipts, reminders and personal chat are below 20. Clear fraud is above 85. An unverified request for money from a "relative" on a new number is at least 75.
 - red_flags: up to 6. Each quote must be copied character for character from the message, as short as possible. Return an empty list for a legitimate message.
 - scam_type: "none" if the message is legitimate.
+- Your reader RECEIVED the message. A message that opens with "Mum" or "Мамо" is written TO a mother: the reader is the mum, and the sender poses as her son or daughter. Say the sender may be pretending to be her child, and advise calling the son or daughter on the number she already has ("Зателефонуйте своїй дитині на її звичний номер"). Never advise calling mum.
 - safe_action: one or two concrete steps. Never invent a phone number or website; say "the number on the back of your card" instead.
 - explanation_simple: 2 or 3 short sentences a grandmother would understand. No jargon.`;
 

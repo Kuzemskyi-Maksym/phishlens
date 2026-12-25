@@ -39,11 +39,16 @@ export function configuredProviders(env: Record<string, string | undefined> = pr
     providers.push({
       name: "gemini",
       call: async ({ system, user }, schema) => {
-        const model = env.GEMINI_MODEL || "gemini-3.8-flash";
+        const model = env.GEMINI_MODEL || "gemini-3.5-flash-lite";
         const data = await post(`https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent`, { "x-goog-api-key": GEMINI_API_KEY }, {
           systemInstruction: { parts: [{ text: system }] },
           contents: [{ role: "user", parts: [{ text: user }] }],
-          generationConfig: { responseMimeType: "application/json", responseJsonSchema: schema },
+          generationConfig: {
+            responseMimeType: "application/json",
+            responseJsonSchema: schema,
+            // Keeps the fallback well inside the timeout.
+            thinkingConfig: { thinkingLevel: "low" },
+          },
         });
         const parts: { text?: string; thought?: boolean }[] = data.candidates?.[0]?.content?.parts ?? [];
         return parts.filter((p) => !p.thought).map((p) => p.text ?? "").join("");
@@ -69,22 +74,24 @@ export async function generateJson<T>(
   providers: Provider[] = configuredProviders(),
 ): Promise<{ data: T; provider: Provider["name"] } | null> {
   const jsonSchema = toProviderSchema(schema);
+  const failures: string[] = [];
   for (const provider of providers) {
     for (let attempt = 0; attempt < 2; attempt++) {
       let raw: string;
       try {
         raw = await provider.call(prompt, jsonSchema, name);
       } catch (error) {
-        // Status only: message contents must never reach the logs.
-        console.warn(`${provider.name} unavailable: ${error instanceof Error ? error.message : "unknown error"}`);
+        failures.push(`${provider.name}: ${error instanceof Error ? error.message : "unknown error"}`);
         break;
       }
       try {
         return { data: schema.parse(JSON.parse(raw)), provider: provider.name };
       } catch {
-        console.warn(`${provider.name} returned invalid JSON (attempt ${attempt + 1})`);
+        failures.push(`${provider.name}: invalid JSON`);
       }
     }
   }
+  // Status only: message contents must never reach the logs.
+  if (failures.length) console.warn(`No LLM answer. ${failures.join("; ")}`);
   return null;
 }

@@ -81,7 +81,7 @@ The overall figure is dominated by the UCI set. The synthetic slices are small, 
 
 ## Tech stack
 
-Next.js 15, React 19, TypeScript, Tailwind CSS 4, zod, tesseract.js, Vitest, scikit-learn. LLMs: `openai/gpt-oss-120b` on Groq, with `gemini-3.8-flash` as the fallback. Hosted on Vercel.
+Next.js 15, React 19, TypeScript, Tailwind CSS 4, zod, tesseract.js, Vitest, scikit-learn. LLMs: `openai/gpt-oss-120b` on Groq, with `gemini-3.5-flash-lite` as the fallback. Hosted on Vercel.
 
 ## Run locally
 
