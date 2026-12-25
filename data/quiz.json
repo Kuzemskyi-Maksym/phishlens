@@ -1,0 +1,22 @@
+{
+  "uk": [
+    { "text": "Ваша картка буде заблокована через 1 годину. Підтвердіть дані: bank-perevirka.example", "is_scam": true, "explanation": "Банк не ставить годинний ультиматум і не просить підтверджувати дані за посиланням." },
+    { "text": "Вам нараховано допомогу 8400 грн. Вкажіть номер картки та CVV для зарахування.", "is_scam": true, "explanation": "Щоб зарахувати гроші, CVV не потрібен. Він потрібен, щоб їх списати." },
+    { "text": "Привіт, це я, пишу з нового номера. Скинь терміново 3000 грн, потім поясню.", "is_scam": true, "explanation": "Новий номер, поспіх і гроші без пояснень. Зателефонуйте на старий номер." },
+    { "text": "Посилка чекає оплати митного збору 42 грн. Сплатіть зараз: poshta-zbir.example", "is_scam": true, "explanation": "Невелика сума й посилання: класична схема, щоб отримати дані вашої картки." },
+    { "text": "Код підтвердження: 5520. Нікому не повідомляйте його.", "is_scam": false, "explanation": "Звичайний код: нічого не просять, а навпаки, радять нікому його не казати." },
+    { "text": "Посилка прибула у ваше відділення. Зберігання безкоштовне до п'ятниці.", "is_scam": false, "explanation": "Немає посилань, оплати чи тиску, лише інформація." },
+    { "text": "Нагадуємо про візит до лікаря завтра о 10:00. Якщо не зможете прийти, зателефонуйте в реєстратуру.", "is_scam": false, "explanation": "Звичайне нагадування без посилань і прохань про дані." },
+    { "text": "Оплата 312 грн, супермаркет. Залишок 1 940 грн. Картка *0000", "is_scam": false, "explanation": "Стандартне сповіщення про покупку, від вас нічого не вимагають." }
+  ],
+  "en": [
+    { "text": "Your account will be closed today. Confirm your details at secure-check.example", "is_scam": true, "explanation": "A same-day threat plus a link asking for your details is a classic scam pattern." },
+    { "text": "Hi Mum, new number! My phone broke. Can you send me $300 for rent? Will explain later.", "is_scam": true, "explanation": "New number, money, no explanation. Call the old number first." },
+    { "text": "You've been selected for a $500 gift card. Pay $1.99 shipping to claim it: claim-gift.example", "is_scam": true, "explanation": "Real prizes do not charge a fee. The small payment is there to capture your card." },
+    { "text": "Fraud team here. To cancel the payment, reply with the 6-digit code we just sent.", "is_scam": true, "explanation": "No real fraud team asks for your code. That code is what lets them in." },
+    { "text": "Your verification code is 550213. Do not share it with anyone.", "is_scam": false, "explanation": "It asks for nothing and tells you to keep the code private." },
+    { "text": "Your parcel was delivered at 14:05 and left with your neighbour.", "is_scam": false, "explanation": "Plain information: no link, no fee, no pressure." },
+    { "text": "Reminder: dental check-up on Thursday at 9:30. Call the clinic if you need to reschedule.", "is_scam": false, "explanation": "An ordinary reminder that does not ask for personal data." },
+    { "text": "Your statement is ready. Open your banking app to view it.", "is_scam": false, "explanation": "It sends you to the app you already have, not to a link." }
+  ]
+}

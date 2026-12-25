@@ -1,0 +1,7 @@
+[
+  { "id": "bank", "label_uk": "«Банк» блокує картку", "label_en": "Fake bank block (UA)", "text": "ПриватБанк: Вашу картку заблоковано через підозрілу активність! Терміново підтвердіть особу протягом 30 хвилин: https://privat24-verify.xyz/login та введіть номер картки, CVV і код з СМС." },
+  { "id": "delivery", "label_uk": "«Нова пошта»", "label_en": "Fake parcel fee (UA)", "text": "Нова Пошта: ваша посилка №59001234 затримана на сортуванні. Щоб уникнути повернення, сплатіть 35 грн за доставку сьогодні: novaposhta-dostavka.top/pay" },
+  { "id": "paypal", "label_uk": "PayPal англійською", "label_en": "PayPal lookalike (EN)", "text": "PayPal Security: We noticed an unusual login to your account. Your access will be permanently suspended in 24 hours. Verify your details now at http://paypa1-secure.com/verify to keep your account." },
+  { "id": "code", "label_uk": "Справжній код банку", "label_en": "Genuine bank code (UA)", "text": "monobank: ваш код підтвердження 7294. Нікому не повідомляйте його, навіть працівникам банку. Якщо ви не робили запит, просто ігноруйте це повідомлення." },
+  { "id": "relative", "label_uk": "«Мамо, я загубив телефон»", "label_en": "“Mum, I lost my phone” (UA)", "text": "Мамо, я загубив телефон, пишу з чужого номера. Дуже терміново потрібні гроші, скинь 5000 грн на картку друга 0000 1234 5678 0000. Не дзвони сюди, все поясню ввечері." }
+]
