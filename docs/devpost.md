@@ -49,21 +49,21 @@ Collecting real Ukrainian scam messages with consent, a Telegram bot and browser
 
 ---
 
-# Demo video script (2:45)
+# Demo video (2:43)
 
-Before recording: LLM keys set in Vercel, interface in English, light theme, history cleared, browser zoom 125%.
+Recorded from the live site: [video/phishlens-demo.mp4](video/phishlens-demo.mp4). It has burned-in English subtitles and no voice-over. The subtitle text is in [video/phishlens-demo.en.srt](video/phishlens-demo.en.srt) and doubles as a voice-over script.
 
-| Time | On screen | Voice-over |
-| --- | --- | --- |
-| 0:00–0:15 | The fake PrivatBank SMS, full screen | "Your card is blocked. Confirm within thirty minutes. In Ukraine, ninety percent of card fraud losses last year came from messages and calls like this. Nobody hacked the bank. They persuaded a person." |
-| 0:15–0:45 | Open the live site. Click **Fake bank block (UA)** | "This is PhishLens. I paste the message, and in seconds I get a risk score and one clear instruction: don't open the link, call the number on your card. It answers in the language of the message." |
-| 0:45–1:00 | Hover over the highlights | "It also shows why. Each highlight is a red flag: the rush, the fear, the request for a CVV. This is what helps you recognise the next one." |
-| 1:00–1:15 | Click **PayPal lookalike (EN)**, point at the link | "Look at this address. That is not the letter L in PayPal, it's the number one. PhishLens catches the imitation and names the real site." |
-| 1:15–1:30 | Click **Genuine bank code (UA)** | "And not everything is red. This is a real confirmation code. It asks for nothing, so PhishLens stays calm." |
-| 1:30–1:50 | Back to the bank example, open **How PhishLens decided** | "This is not a wrapper around a chatbot. Three judges vote. Link rules check the address. My own model, trained in Python and running in TypeScript, scores the wording and shows which words mattered." |
-| 1:50–2:10 | Architecture diagram from the README | "The language model comes third, and I don't trust it blindly. Its quotes must exist in the message, its output must match a schema, and it cannot overrule the hard rules. If it goes offline, PhishLens keeps working." |
-| 2:10–2:35 | **Start the quiz**, answer two questions, one of them wrong | "Then you practise. Three messages on the same theme: scam or legit? You get the explanation straight away, even when you're wrong. Especially when you're wrong." |
-| 2:35–2:45 | Home screen with the URL | "PhishLens. Don't just block the scam. Learn to see it. Try it with someone you'd like to protect." |
+| Time | On screen |
+| --- | --- |
+| 0:00–0:15 | The fake PrivatBank SMS with an English translation |
+| 0:15–0:40 | Live site, **Fake bank block (UA)**: score, explanation, safe next step |
+| 0:40–1:00 | Hovering over the highlighted red flags |
+| 1:00–1:15 | **Genuine bank code (UA)**: likely safe |
+| 1:15–1:31 | **PayPal lookalike (EN)**: the number one instead of the letter L |
+| 1:31–1:50 | **How PhishLens decided**: three judges, link rules, words that mattered |
+| 1:50–2:10 | Architecture diagram |
+| 2:10–2:35 | **Train me** quiz, one right and one wrong answer |
+| 2:35–2:43 | Closing card with the live and repository links |
 
 ---
 
@@ -71,9 +71,9 @@ Before recording: LLM keys set in Vercel, interface in English, light theme, his
 
 - [ ] Track: **AI + Cybersecurity**
 - [ ] Public demo video on YouTube, 3 minutes or less
-- [ ] Public GitHub repository
-- [ ] Live link: https://phishlens-alpha.vercel.app
-- [ ] Screenshots from `docs/screenshots/`
+- [x] Public GitHub repository: https://github.com/Kuzemskyi-Maksym/phishlens
+- [x] Live link: https://phishlens-alpha.vercel.app
+- [x] Screenshots from `docs/screenshots/`
 - [ ] Architecture diagram: screenshot of the Mermaid diagram in `docs/architecture.md` on GitHub
 - [ ] Built during the hackathon: everything, solo, December 2026
 - [ ] Submit before **27 December 2026, 19:00 Kyiv time (12:00 ET)**

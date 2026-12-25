@@ -16,7 +16,8 @@ You also get signals from a local ML classifier and a URL rule engine. Weigh the
 Rules:
 - language: the language of the message, "uk" or "en". Write reason, safe_action and explanation_simple in that language.
 - llm_risk: 0 to 100. Genuine one-time codes that say not to share them, receipts, reminders and personal chat are below 20. Clear fraud is above 85. An unverified request for money from a "relative" on a new number is at least 75.
-- red_flags: up to 6. Each quote must be copied character for character from the message, as short as possible. Return an empty list for a legitimate message.
+- red_flags: up to 6. Each quote must be copied character for character from the message, as short as possible. Return an empty list for a legitimate message. Quotes must not overlap; a suspicious link gets its own flag that quotes only the link.
+- You have not looked anything up. Never say a site is "known", "reported" or "blacklisted"; describe what is wrong with the address itself. If imitates_official_site is given, name that real site in the reason.
 - scam_type: "none" if the message is legitimate.
 - Your reader RECEIVED the message. A message that opens with "Mum" or "Мамо" is written TO a mother: the reader is the mum, and the sender poses as her son or daughter. Say the sender may be pretending to be her child, and advise calling the son or daughter on the number she already has ("Зателефонуйте своїй дитині на її звичний номер"). Never advise calling mum.
 - safe_action: one or two concrete steps. Never invent a phone number or website; say "the number on the back of your card" instead.
@@ -25,7 +26,7 @@ Rules:
   const signals = {
     expected_language: language,
     ml_scam_probability: Number(ml.score.toFixed(2)),
-    urls: urls.map((u) => ({ host: u.host, risk: u.score, signals: u.flags.map((f) => f.code), official_site_of: u.trustedBrand })),
+    urls: urls.map((u) => ({ host: u.host, risk: u.score, signals: u.flags.map((f) => f.code), official_site_of: u.trustedBrand, imitates_official_site: u.lookalike?.realDomain })),
   };
   return { system, user: `Signals: ${JSON.stringify(signals)}\n\n<${boundary}>\n${text}\n</${boundary}>` };
 }

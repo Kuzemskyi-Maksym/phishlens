@@ -4,7 +4,7 @@
 
 - **Live demo:** https://phishlens-alpha.vercel.app
 - **Source code:** https://github.com/Kuzemskyi-Maksym/phishlens
-- **Demo video:** _coming soon_
+- **Demo video:** [docs/video/phishlens-demo.mp4](docs/video/phishlens-demo.mp4) (2:43, English subtitles)
 
 ![PhishLens rating a fake PayPal message 93 out of 100](docs/screenshots/result.png)
 
@@ -111,7 +111,7 @@ LLM calls are mocked in tests.
 ## Privacy
 
 - PhishLens has no database or accounts and does not store or log message text.
-- With an LLM key configured, the message text is sent to Groq or Google Gemini and handled under their terms. The interface says so. Remove personal details before pasting.
+- With an LLM key configured, the message text is sent to Groq or Google Gemini and handled under their terms. On Google's free tier, inputs may be used to improve its products. The interface says so. Remove personal details before pasting.
 - Screenshots are read in the browser. Only the recognised text is sent, and only after you press Analyze.
 - History stays in the browser's `localStorage` and can be cleared.
 

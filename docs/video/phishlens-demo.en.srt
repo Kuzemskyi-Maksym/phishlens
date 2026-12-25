@@ -1,0 +1,102 @@
+1
+00:00:00,400 --> 00:00:04,800
+“Your card is blocked. Confirm within 30 minutes.”
+
+2
+00:00:04,800 --> 00:00:10,000
+In Ukraine, 90% of card fraud losses last year came from messages and calls like this.
+
+3
+00:00:10,000 --> 00:00:14,800
+Nobody hacked the bank. They persuaded a person.
+
+4
+00:00:15,200 --> 00:00:20,500
+This is PhishLens. I give it the message…
+
+5
+00:00:20,500 --> 00:00:26,500
+…and in seconds I get a risk score and a plain explanation.
+
+6
+00:00:26,500 --> 00:00:34,000
+Below it, one clear instruction: don't open the link, call the number on your card.
+
+7
+00:00:34,000 --> 00:00:39,800
+It answers in the language of the message, here Ukrainian.
+
+8
+00:00:40,200 --> 00:00:46,000
+It also shows why. Each highlight is a red flag:
+
+9
+00:00:46,000 --> 00:00:52,500
+the rush, the fake link, the request for a CVV.
+
+10
+00:00:52,500 --> 00:00:59,000
+This is what helps you recognise the next one.
+
+11
+00:01:00,000 --> 00:01:06,000
+And not everything is red. This is a real confirmation code.
+
+12
+00:01:06,000 --> 00:01:14,000
+It asks for nothing, so PhishLens stays calm: “Likely safe”.
+
+13
+00:01:15,000 --> 00:01:21,000
+Now a message in English. Look at this address.
+
+14
+00:01:21,000 --> 00:01:30,500
+That is not the letter L in “PayPal”. It's the number one, and PhishLens catches the imitation.
+
+15
+00:01:31,000 --> 00:01:36,000
+This is not a wrapper around a chatbot. Three judges vote.
+
+16
+00:01:36,000 --> 00:01:41,000
+Link rules check the address and name the real site.
+
+17
+00:01:41,000 --> 00:01:49,800
+My own model, trained in Python and running in TypeScript,
+scores the wording and shows which words mattered.
+
+18
+00:01:50,500 --> 00:01:56,000
+The language model comes third, and I don't trust it blindly.
+
+19
+00:01:56,000 --> 00:02:03,500
+Its quotes must exist in the message, its output must match a schema,
+and it cannot overrule the hard rules.
+
+20
+00:02:03,500 --> 00:02:09,800
+If it goes offline, PhishLens keeps working.
+
+21
+00:02:10,200 --> 00:02:17,500
+Then you practise. Three messages on the same theme: scam or legit?
+
+22
+00:02:17,500 --> 00:02:25,000
+You get the explanation straight away…
+
+23
+00:02:25,000 --> 00:02:33,000
+…even when you're wrong. Especially when you're wrong.
+
+24
+00:02:35,000 --> 00:02:39,000
+PhishLens. Don't just block the scam. Learn to see it.
+
+25
+00:02:39,000 --> 00:02:42,800
+Try it with someone you'd like to protect.
+
