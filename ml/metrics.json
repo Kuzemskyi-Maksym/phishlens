@@ -1,0 +1,144 @@
+{
+  "model": "TF-IDF char_wb(2,5) sublinear + LogisticRegression(class_weight=balanced, C=10)",
+  "features": 12000,
+  "train_size": 4292,
+  "test_size": 1074,
+  "confusion_matrix_layout": "[[legit->legit, legit->scam], [scam->legit, scam->scam]]",
+  "overall": {
+    "n": 1074,
+    "accuracy": 0.986,
+    "macro_precision": 0.9673,
+    "macro_recall": 0.9751,
+    "macro_f1": 0.9712,
+    "scam_precision": 0.9412,
+    "scam_recall": 0.96,
+    "confusion_matrix": [
+      [
+        915,
+        9
+      ],
+      [
+        6,
+        144
+      ]
+    ]
+  },
+  "by_source": {
+    "en_synthetic": {
+      "n": 9,
+      "accuracy": 0.5556,
+      "macro_precision": 0.5833,
+      "macro_recall": 0.575,
+      "macro_f1": 0.55,
+      "scam_precision": 0.6667,
+      "scam_recall": 0.4,
+      "confusion_matrix": [
+        [
+          3,
+          1
+        ],
+        [
+          3,
+          2
+        ]
+      ]
+    },
+    "ua_synthetic": {
+      "n": 32,
+      "accuracy": 0.8125,
+      "macro_precision": 0.8636,
+      "macro_recall": 0.8125,
+      "macro_f1": 0.8057,
+      "scam_precision": 0.7273,
+      "scam_recall": 1.0,
+      "confusion_matrix": [
+        [
+          10,
+          6
+        ],
+        [
+          0,
+          16
+        ]
+      ]
+    },
+    "uci_sms": {
+      "n": 1033,
+      "accuracy": 0.9952,
+      "macro_precision": 0.9905,
+      "macro_recall": 0.9873,
+      "macro_f1": 0.9889,
+      "scam_precision": 0.9844,
+      "scam_recall": 0.9767,
+      "confusion_matrix": [
+        [
+          902,
+          2
+        ],
+        [
+          3,
+          126
+        ]
+      ]
+    }
+  },
+  "cross_validation_4fold_train_split": {
+    "en_synthetic": {
+      "n": 35,
+      "accuracy": 0.6286,
+      "macro_precision": 0.6377,
+      "macro_recall": 0.6242,
+      "macro_f1": 0.6173,
+      "scam_precision": 0.6667,
+      "scam_recall": 0.4706,
+      "confusion_matrix": [
+        [
+          14,
+          4
+        ],
+        [
+          9,
+          8
+        ]
+      ]
+    },
+    "ua_synthetic": {
+      "n": 130,
+      "accuracy": 0.8231,
+      "macro_precision": 0.8365,
+      "macro_recall": 0.8231,
+      "macro_f1": 0.8213,
+      "scam_precision": 0.7692,
+      "scam_recall": 0.9231,
+      "confusion_matrix": [
+        [
+          47,
+          18
+        ],
+        [
+          5,
+          60
+        ]
+      ]
+    },
+    "uci_sms": {
+      "n": 4127,
+      "accuracy": 0.9903,
+      "macro_precision": 0.9849,
+      "macro_recall": 0.9702,
+      "macro_f1": 0.9774,
+      "scam_precision": 0.9778,
+      "scam_recall": 0.9435,
+      "confusion_matrix": [
+        [
+          3603,
+          11
+        ],
+        [
+          29,
+          484
+        ]
+      ]
+    }
+  }
+}
