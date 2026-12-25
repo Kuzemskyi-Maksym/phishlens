@@ -8,52 +8,49 @@ type Model = { ngramRange: number[]; intercept: number; ngrams: string[]; idf: n
 const model = modelJson as Model;
 const vocabulary = new Map(model.ngrams.map((g, i) => [g, i]));
 
-export type NgramInfluence = { ngram: string; impact: number };
-export type MlResult = { score: number; topNgrams: NgramInfluence[] };
+export type WordInfluence = { word: string; impact: number };
+export type MlResult = { score: number; topWords: WordInfluence[] };
 
-/** Same counting rules as sklearn's _char_wb_ngrams, by code point. */
-export function charWbNgrams(text: string, [min, max] = model.ngramRange): string[] {
+const splitWords = (text: string) => text.toLowerCase().split(/[\s\x1c-\x1f\x85]+/).filter(Boolean);
+
+/** N-grams of one word, with the same counting rules as sklearn's _char_wb_ngrams, by code point. */
+export function wordNgrams(word: string, [min, max] = model.ngramRange): string[] {
   const grams: string[] = [];
-  for (const word of text.toLowerCase().split(/[\s\x1c-\x1f\x85]+/)) {
-    if (!word) continue;
-    const chars = [" ", ...word, " "];
-    for (let n = min; n <= max; n++) {
-      grams.push(chars.slice(0, n).join(""));
-      for (let i = 1; i + n <= chars.length; i++) grams.push(chars.slice(i, i + n).join(""));
-      if (n >= chars.length) break; // a word shorter than n is counted once
-    }
+  const chars = [" ", ...word, " "];
+  for (let n = min; n <= max; n++) {
+    grams.push(chars.slice(0, n).join(""));
+    for (let i = 1; i + n <= chars.length; i++) grams.push(chars.slice(i, i + n).join(""));
+    if (n >= chars.length) break; // a word shorter than n is counted once
   }
   return grams;
 }
 
-/** Drops n-grams that are fragments of a stronger one, so the explanation is not five slices of one word. */
-function mostTelling(items: NgramInfluence[], limit = 6): NgramInfluence[] {
-  const kept: NgramInfluence[] = [];
-  for (const item of items.sort((a, b) => b.impact - a.impact)) {
-    const ngram = item.ngram.trim();
-    if ([...ngram].length < 3) continue;
-    if (kept.some((k) => k.ngram.includes(ngram) || ngram.includes(k.ngram))) continue;
-    kept.push({ ngram, impact: item.impact });
-    if (kept.length === limit) break;
-  }
-  return kept;
-}
-
 export function classify(text: string): MlResult {
+  const words = splitWords(text).map((word) => ({
+    word,
+    features: wordNgrams(word).flatMap((g) => vocabulary.get(g) ?? []),
+  }));
   const counts = new Map<number, number>();
-  for (const gram of charWbNgrams(text)) {
-    const index = vocabulary.get(gram);
-    if (index !== undefined) counts.set(index, (counts.get(index) ?? 0) + 1);
-  }
-  const weights = [...counts].map(([i, tf]) => [i, (1 + Math.log(tf)) * model.idf[i]] as const);
-  const norm = Math.hypot(...weights.map(([, w]) => w)) || 1;
+  for (const { features } of words) for (const i of features) counts.set(i, (counts.get(i) ?? 0) + 1);
 
+  const weights = new Map([...counts].map(([i, tf]) => [i, (1 + Math.log(tf)) * model.idf[i]]));
+  const norm = Math.hypot(...weights.values()) || 1;
+  const impact = (i: number) => (weights.get(i)! / norm) * model.coef[i];
   let logit = model.intercept;
-  const influences: NgramInfluence[] = [];
-  for (const [i, w] of weights) {
-    const impact = (w / norm) * model.coef[i];
-    logit += impact;
-    if (impact > 0) influences.push({ ngram: model.ngrams[i], impact });
+  for (const i of counts.keys()) logit += impact(i);
+
+  // The model is linear, so its logit splits exactly between words: each word gets its share of every
+  // n-gram it contains. Whole words explain the decision better than raw fragments such as "ртк".
+  const byWord = new Map<string, number>();
+  for (const { word, features } of words) {
+    const label = word.replace(/^[^\p{L}\p{N}]+|[^\p{L}\p{N}]+$/gu, "");
+    const share = features.reduce((sum, i) => sum + impact(i) / counts.get(i)!, 0);
+    if (label.length > 1) byWord.set(label, (byWord.get(label) ?? 0) + share);
   }
-  return { score: 1 / (1 + Math.exp(-logit)), topNgrams: mostTelling(influences) };
+  const topWords = [...byWord]
+    .map(([word, value]) => ({ word, impact: Math.round(value * 1000) / 1000 }))
+    .filter((w) => w.impact > 0.05)
+    .sort((a, b) => b.impact - a.impact)
+    .slice(0, 6);
+  return { score: 1 / (1 + Math.exp(-logit)), topWords };
 }

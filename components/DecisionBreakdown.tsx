@@ -2,7 +2,7 @@ import type { Analysis } from "@/lib/analyze";
 import type { Dictionary } from "@/lib/i18n";
 
 export function DecisionBreakdown({ analysis, lang, t }: { analysis: Analysis; lang: "uk" | "en"; t: Dictionary }) {
-  const { contributions, overrides, weighted, score, topNgrams, urls } = analysis;
+  const { contributions, overrides, weighted, score, topWords, urls } = analysis;
   return (
     <details className="panel group">
       <summary className="cursor-pointer text-xl font-semibold">{t.how}</summary>
@@ -32,12 +32,12 @@ export function DecisionBreakdown({ analysis, lang, t }: { analysis: Analysis; l
           {!analysis.llmProvider && <p className="mt-2 text-muted">{t.offlineHint}</p>}
         </div>
 
-        {topNgrams.length > 0 && (
+        {topWords.length > 0 && (
           <div>
             <h3 className="font-semibold">{t.mlNoticed}</h3>
             <ul className="mt-2 flex flex-wrap gap-2">
-              {topNgrams.map((n) => (
-                <li key={n.ngram} className="rounded border border-line px-2 py-0.5">{n.ngram}</li>
+              {topWords.map((w) => (
+                <li key={w.word} className="[overflow-wrap:anywhere] rounded border border-line px-2 py-0.5">{w.word} <span className="tabular-nums text-muted">+{w.impact.toFixed(2)}</span></li>
               ))}
             </ul>
           </div>

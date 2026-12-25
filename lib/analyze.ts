@@ -3,7 +3,7 @@ import { analyzeUrls, type UrlResult } from "@/lib/heuristics/url";
 import { fuse, type FusionResult } from "@/lib/fusion";
 import { analyzeWithLlm } from "@/lib/llm/analyze";
 import type { Provider } from "@/lib/llm/provider";
-import { classify, type NgramInfluence } from "@/lib/ml/classifier";
+import { classify, type WordInfluence } from "@/lib/ml/classifier";
 import type { Language, RedFlag, ScamType } from "@/lib/schemas";
 
 export type Analysis = FusionResult & {
@@ -12,15 +12,17 @@ export type Analysis = FusionResult & {
   redFlags: RedFlag[];
   safeAction: string;
   explanation: string;
-  topNgrams: NgramInfluence[];
+  topWords: WordInfluence[];
   urls: UrlResult[];
   llmProvider: Provider["name"] | null;
 };
 
 export async function analyzeMessage(text: string, providers?: Provider[]): Promise<Analysis> {
   const language = detectLanguage(text);
-  const ml = classify(text);
   const urls = analyzeUrls(text);
+  // Links to official sites are already judged by the URL engine. To the classifier any "https://" looks
+  // spammy (few genuine texts in its training data contain links), so it should not count them again.
+  const ml = classify(urls.filter((u) => u.trustedBrand).reduce((t, u) => t.replaceAll(u.url, ""), text));
   const llm = await analyzeWithLlm(text, ml, urls, language, providers);
 
   const fusion = fuse({
@@ -45,7 +47,7 @@ export async function analyzeMessage(text: string, providers?: Provider[]): Prom
     redFlags: trustLlm ? llm.data.red_flags : rules,
     safeAction: trustLlm ? llm.data.safe_action : advice.action,
     explanation: trustLlm ? llm.data.explanation_simple : advice.explanation,
-    topNgrams: ml.topNgrams,
+    topWords: ml.topWords,
     urls,
     llmProvider: llm?.provider ?? null,
   };

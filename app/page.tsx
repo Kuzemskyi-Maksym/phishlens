@@ -87,6 +87,7 @@ export default function Home() {
   async function readScreenshot(file: File) {
     setError("");
     setNotice("");
+    setCurrent(null);
     setOcr(0);
     try {
       const { createWorker } = await import("tesseract.js");
